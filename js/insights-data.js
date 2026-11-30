@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-11-30-ux-research-cheat-sheet",
+    "category": "design",
+    "date": "2026-11-30",
+    "title": "언제 어떤 UX 리서치를 할까: 단계별 치트시트",
+    "rawTitle": "UX Research Cheat Sheet",
+    "summary": "NN/g의 UX 리서치 치트시트를 바탕으로 발견·탐색·테스트·경청 4단계별 대표 방법과 '오늘 당장 시작하라'는 원칙을 정리했다.",
+    "bodyHtml": "<p>Nielsen Norman Group의 Susan Farrell이 2017년에 쓰고 이후 갱신해 온 「UX Research Cheat Sheet」는 프로젝트 단계마다 쓸 수 있는 리서치 방법을 한 장의 메뉴처럼 정리한 상시 가이드다. 단계는 발견(Discover)·탐색(Explore)·테스트(Test)·경청(Listen) 네 가지로 나뉘고, 현장 조사·다이어리 스터디·카드 소팅·벤치마크 테스트·설문·분석 리뷰 같은 방법이 각 단계에 배치된다. '언제 리서치를 해야 하느냐'는 가장 흔한 질문에 대한 NN/g의 답이 이 글에 담겨 있다.</p><blockquote>\"The important thing is not to execute a giant list of activities in rigid order, but to start somewhere and learn more and more as you go along.\"<cite>Nielsen Norman Group</cite></blockquote><h3>왜 중요한가</h3><p>글의 답은 세 가지다. 지금 있는 단계에서 바로 하라, 모든 단계에서 하라, 예산이 부족하면 대부분을 초기에 쓰되 후반 보완 리서치 몫을 남겨 두라. 특히 단 하나만 할 수 있다면 기존 시스템 개선에는 정성적(소리 내어 생각하기) 사용성 테스트가 가장 효과적이라고 못 박는다. 분석 데이터는 '무엇'을 알려 주지만 '왜'는 알려 주지 않으므로, 데이터가 던진 질문을 들고 다시 사용자 테스트로 가라는 조언이 핵심이다.</p><h3>실무 적용</h3><p>웹 리뉴얼 프로젝트라면 발견 단계에서 영업·고객지원 담당자 인터뷰와 상담 기록 청취로 '사용자와 직원 사이의 어휘 차이'부터 찾는 것이 가장 싸고 빠른 출발점이다. 탐색 단계에서는 의견을 모으지 말고 종이·클릭 프로토타입으로 과업 완수 여부를 관찰하라는 원칙을, 출시 후에는 검색 로그·FAQ·사용성 버그 리뷰를 정기 루틴으로 돌리는 방식을 적용할 수 있다. 사이클마다 방법을 바꿔 가며 쓰라는 권고도 같은 인사이트만 반복 확인하는 함정을 피하는 데 유용하다.</p><h3>교차 참고</h3><ul><li><a href=\"https://www.nngroup.com/articles/field-studies/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Field Studies</a> — 사용자가 실제로 일하고 생활하는 맥락으로 찾아가 관찰하는 발견 단계의 대표 방법.</li><li><a href=\"https://www.nngroup.com/articles/diary-studies/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Diary Studies</a> — 일정 기간 사용자가 스스로 행동과 경험을 기록하게 해 장기적 사용 패턴을 이해하는 방법.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 리서치를 '큰 예산이 생기면 하는 일'로 미루는 것이 가장 비싼 선택이라고 본다. 이 치트시트가 말하듯 정답 순서는 없고, 중요한 건 이번 주에 사용자 한 명을 만나는 것이다. 우리는 프로젝트마다 발견 단계 인터뷰 한 번과 출시 전 사용성 테스트 한 번을 최소 기준으로 두고, 나머지는 단계와 예산에 맞춰 이 메뉴에서 골라 쓴다.</p>",
+    "source": "Nielsen Norman Group",
+    "sourceUrl": "https://www.nngroup.com/articles/ux-research-cheat-sheet/",
+    "tags": [
+      "UX Research",
+      "Research Methods",
+      "Usability Testing"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-11-30-gemini-api-file-slicing",
+    "category": "ai",
+    "date": "2026-11-30",
+    "title": "Gemini API, 파일에서 필요한 부분만 읽는다",
+    "rawTitle": "Introducing file slicing controls in the Gemini API",
+    "summary": "Gemini API에 문서 페이지·시트 범위·영상 구간만 골라 모델에 넣는 서버 측 파일 슬라이싱이 추가돼, 큰 파일의 토큰 비용을 줄일 수 있게 됐다.",
+    "bodyHtml": "<p>Google DeepMind의 Rohan Doshi와 Ben Caine이 2026년 11월 23일 Gemini API의 '파일 슬라이싱 컨트롤'을 발표했다. 개발자는 파일 전체 대신 특정 페이지, 스프레드시트의 시트·셀 범위, 영상·오디오의 시간 구간만 지정해 모델이 읽게 할 수 있고, 잘라내기·렌더링·토큰화는 모두 서버에서 처리된다. 모든 Gemini 4 모델에서 동작하며 Google AI Studio와 Gemini 플랫폼 API로 바로 쓸 수 있다.</p><blockquote>\"This keeps context focused on the relevant parts of a file while billing tokens only for the parts Gemini inspects.\"<cite>Google Blog</cite></blockquote><h3>왜 중요한가</h3><p>지금까지 긴 PDF나 대용량 엑셀을 다루려면 클라이언트에서 LibreOffice·PDF 렌더러·ffmpeg로 직접 잘라 올려야 했다. 이제 문서는 <code>start_page</code>/<code>end_page</code>와 해상도·콘텐츠 레이어(텍스트 또는 페이지 이미지), 스프레드시트는 시트 인덱스와 셀 범위, 영상은 시작·종료 오프셋과 fps·자막/프레임/오디오 레이어를 파라미터로 지정하면 된다. 과금도 모델이 실제로 들여다본 부분에만 붙는다. 발표에 실린 파트너 사례(Google이 아닌 각 사의 측정)로는 Vercel이 페이지를 추출 텍스트로 훑을 때 PDF 전체 렌더링 대비 토큰을 14배 덜 썼고, LiteLLM은 PDF에서 67%, 워크북에서 33% 프롬프트 토큰을 줄였다고 밝혔다.</p><h3>실무 적용</h3><p>파일은 Files API URI로 사용자 턴에 넣거나 함수 호출 결과(<code>function_result</code>) 안에 담아 돌려줄 수 있어, 에이전트가 목차를 먼저 보고 필요한 장만 다시 요청하는 '훑어보고 파고드는' 흐름을 만들기 쉬워졌다. 사내 매뉴얼 Q&A나 견적서·계약서 검토 봇처럼 수십~수백 페이지 문서를 반복해서 읽는 서비스라면 비용과 지연을 동시에 줄일 수 있다. 함께 발표된 Microsoft Office·OpenDocument 형식 네이티브 업로드 지원으로 변환 파이프라인도 걷어낼 수 있지만, 기존 파일 크기·페이지 한도는 그대로라는 점은 확인해야 한다.</p><h3>교차 참고</h3><ul><li><a href=\"https://ai.google.dev/gemini-api/docs/document-processing#customize-document-processing\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google AI for Developers: Document processing — customize document processing</a> — 페이지 범위·해상도·콘텐츠 레이어 옵션을 정리한 공식 문서.</li><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google Blog: Introducing Gemini 4 Neon</a> — 이번 기능의 예제 코드에도 쓰인 Gemini 4 Neon 모델 출시 발표.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 컨텍스트 창이 커질수록 '무엇을 넣지 않을지'가 더 중요한 설계 문제가 된다고 본다. 파일 슬라이싱은 그 판단을 클라이언트의 전처리 코드가 아니라 API 파라미터 수준으로 끌어올렸다는 점에서 의미가 크다. 고객사의 문서형 AI 기능을 만들 때 먼저 목차·요약 레이어만 읽히고 필요한 구간을 다시 요청하는 2단계 구조를 기본값으로 삼을 생각이다.</p>",
+    "source": "Google Blog",
+    "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/",
+    "tags": [
+      "Gemini API",
+      "Context Engineering",
+      "Token Cost"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-11-29-design-thinking-101",
     "category": "design",
     "date": "2026-11-29",
