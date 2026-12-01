@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-01-open-ended-vs-closed-questions",
+    "category": "design",
+    "date": "2026-12-01",
+    "title": "사용자 리서치, 질문을 '어떻게' 열어야 할까",
+    "rawTitle": "Open-Ended vs. Closed Questions in User Research",
+    "summary": "NN/g가 정리한 열린 질문과 닫힌 질문의 차이, 유도 질문을 피하는 법, 인터뷰·사용성 테스트에서 바로 쓰는 질문 패턴을 짚었다.",
+    "bodyHtml": "<p>Nielsen Norman Group의 Maria Rosala가 쓴 「Open-Ended vs. Closed Questions in User Research」는 인터뷰와 사용성 테스트에서 질문의 형태가 얻을 수 있는 인사이트의 양을 결정한다는 점을 정리한 상시 가이드다. 열린 질문은 참가자가 무엇을 얼마나 자세히 말할지 스스로 고르게 하고, 닫힌 질문은 '예/아니오'나 짧은 사실처럼 제한된 답만 돌려준다. 글은 두 유형의 쓰임새를 구분하고, 닫힌 질문을 열린 질문으로 바꾸는 구체적인 문장 패턴까지 제시한다.</p><blockquote>\"The greatest benefit of open-ended questions is that they allow you to find more than you anticipate.\"<cite>Nielsen Norman Group</cite></blockquote><h3>왜 중요한가</h3><p>닫힌 질문은 대화를 멈추게 하고, 연구자가 미리 예상한 답만 확인하게 만든다. 더 큰 문제는 \"그 경험이 도움이 됐나요?\"처럼 답을 암시하는 유도 질문이 되기 쉽다는 점이다. NN/g는 '했나요(did)·였나요(was)'로 시작하는 질문을 '어떻게(how)·무엇을(what)'로 바꾸는 것만으로도 참가자의 멘탈 모델과 예상치 못한 동기를 끌어낼 수 있다고 설명한다. 반대로 설문처럼 통계 분석이 목적일 때는 닫힌 질문이 응답률과 분석 효율 면에서 여전히 유리하다.</p><h3>실무 적용</h3><p>인터뷰 가이드를 쓸 때 \"자녀가 있나요? 직장인인가요?\" 같은 사실 질문을 나열하지 말고 \"본인 소개를 조금 해 주세요\" 하나로 묶어 보는 것이 출발점이다. 사용성 테스트 중에는 \"이해되시나요?\" 대신 \"이 화면을 어떻게 보셨어요?\", \"예상과 어떻게 달랐나요?\"처럼 묻고, 답이 나오면 \"조금 더 말씀해 주세요\" 같은 탐색 질문으로 이어 간다. 닫힌 질문은 세부 사실을 확인하는 후속 질문에만 아껴 쓰는 것이 원칙이다.</p><h3>교차 참고</h3><ul><li><a href=\"https://www.nngroup.com/articles/the-funnel-technique-in-qualitative-user-research/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: The Funnel Technique in Qualitative User Research</a> — 넓은 열린 질문에서 시작해 점차 좁은 질문과 닫힌 질문으로 내려가며 타당성을 지키는 깔때기 기법.</li><li><a href=\"https://www.nngroup.com/articles/user-interviews/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: User Interviews 101</a> — 인터뷰 준비부터 진행, 분석까지 사용자 인터뷰의 기본 절차를 정리한 입문 글.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 고객 인터뷰의 품질이 질문 '목록'보다 질문 '문장'에서 갈린다고 본다. 특히 클라이언트 담당자가 직접 인터뷰를 진행하면 확인하고 싶은 가설을 닫힌 질문으로 던지기 쉬운데, 이렇게 하면 이미 아는 답만 다시 듣게 된다. 리서치 킥오프 때 '닫힌 질문 → 열린 질문' 변환표를 함께 나눠 두는 것만으로도 인터뷰에서 얻는 발견의 밀도가 눈에 띄게 달라진다.</p>",
+    "source": "Nielsen Norman Group",
+    "sourceUrl": "https://www.nngroup.com/articles/open-ended-questions/",
+    "tags": [
+      "User Research",
+      "Interviewing",
+      "Usability Testing"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-01-state-of-open-source-hf-fall-2026",
+    "category": "ai",
+    "date": "2026-12-01",
+    "title": "오픈소스 AI, 프런티어와 몇 달 차·비용은 10분의 1",
+    "rawTitle": "State of Open Source on Hugging Face: Fall 2026",
+    "summary": "Hugging Face의 2026 가을 오픈소스 현황 보고서는 오픈 모델이 비용 대비 성능으로 프런티어를 바짝 추격하고 에이전트가 Hub의 주요 사용자로 떠올랐다고 분석했다.",
+    "bodyHtml": "<p>Hugging Face 정책·커뮤니티 팀(Irene Solaiman, Avijit Ghosh, Adina Yakefu 등)이 11월 30일 「State of Open Source on Hugging Face: Fall 2026」을 발표했다. Hub는 공개 모델 300만 개, 데이터셋 100만 개, Spaces 150만 개를 넘어섰고, 올해 10개월 동안 약 200만 개의 저장소가 새로 생겼다. 보고서는 오픈 모델이 독점 프런티어 모델에 비해 벤치마크에 따라 2~5개월 정도 뒤처져 있지만, 비용은 대략 10분의 1 수준이라고 정리한다.</p><blockquote>\"Open models overall now trail the proprietary frontier by only a few months at roughly a tenth of the cost.\"<cite>Hugging Face</cite></blockquote><h3>왜 중요한가</h3><p>보고서에 따르면 Qwen3.8-27B는 공개 첫 달에 1만 3천 개 이상의 좋아요를 받아 역대 가장 빠른 확산 기록을 세웠고, 가장 많은 좋아요를 받은 오픈 모델 대다수가 Qwen·Kimi·DeepSeek 등 중국 연구소에서 나왔다. 동일 하네스로 평가한 소프트웨어 엔지니어링 리더보드에서 GLM-5.3과 Kimi K3는 과제 69%를 해결해 최상위권과 몇 %포인트 차이에 그쳤고, 과제당 비용은 약 70% 낮았다. 다만 과학 연구형 벤치마크에서는 여전히 격차가 크다고 보고서는 솔직하게 짚는다.</p><h3>실무 적용</h3><p>눈여겨볼 대목은 에이전트다. 9월 Hub에서 새로 만들어진 저장소 일곱 개 중 하나가 에이전트 태그가 붙은 클라이언트에서 나왔고, 에이전트가 만든 Spaces는 4월 약 3천 개에서 9월 6천5백 개로 두 배 넘게 늘었다. 제품 팀 입장에서는 '최고 성능 모델 하나'를 고르기보다 과제별로 비용 대비 성능을 따져 오픈 모델과 상용 모델을 섞어 쓰는 구성이 현실적인 선택지가 됐다. 라이선스도 소형 모델은 MIT·Apache 2.0, 초대형 모델은 MaaS 제한을 둔 커스텀 라이선스로 갈리고 있어 도입 전 확인이 필요하다.</p><h3>교차 참고</h3><ul><li><a href=\"https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: State of Open Source on Hugging Face (Spring 2026)</a> — 같은 팀이 봄에 낸 이전 보고서로, 이번 가을판과 비교하면 반년 사이의 변화 속도가 보인다.</li><li><a href=\"https://huggingface.co/blog/inkling2mini\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup</a> — 보고서가 '서구 오픈 모델 중 Hub 최단기 흥행'으로 꼽은 Inkling-2-Mini의 출시 소개.</li></ul><h3>Wemeet의 관점</h3><p>이 보고서는 Hugging Face가 직접 작성한 것이라 오픈 생태계에 우호적인 시각이 깔려 있다는 점을 감안해 읽어야 한다. 그럼에도 '몇 달 늦지만 10분의 1 가격'이라는 구도는 중소 규모 웹 서비스에 AI 기능을 붙이는 방식 자체를 바꾼다. Wemeet은 고객사 프로젝트에서 요약·분류처럼 반복 호출이 많은 기능은 오픈 모델로, 고난도 추론은 상용 모델로 나누는 하이브리드 구성을 기본 설계안으로 검토할 생각이다.</p>",
+    "source": "Hugging Face",
+    "sourceUrl": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+    "tags": [
+      "Open Source AI",
+      "Hugging Face",
+      "AI Agents"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-11-30-ux-research-cheat-sheet",
     "category": "design",
     "date": "2026-11-30",
