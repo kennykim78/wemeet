@@ -1,5 +1,31 @@
 [
   {
+    "id": "2026-12-02-cross-browser-testing-checklist",
+    "category": "design",
+    "date": "2026-12-02",
+    "title": "내 실수로 만드는 크로스브라우저 테스트 체크리스트",
+    "rawTitle": "Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes",
+    "summary": "Smashing Magazine이 실제 기기 테스트로 날짜 파싱·100vh·100vw 같은 브라우저 차이를 짚고, 과거 실패에서 체크리스트를 만드는 법을 정리했다.",
+    "bodyHtml": "<p>Smashing Magazine에 12월 1일 실린 Naima Nasrullah의 글은 Chrome·Edge·Firefox·Safari 데스크톱과 실제 iPhone·Pixel에서 같은 코드 수십 줄을 돌려 본 결과를 바탕으로, '쓸모 있는' 크로스브라우저 테스트 체크리스트를 어떻게 쓰는지 보여 준다. 핵심은 '레이아웃 확인' 같은 막연한 항목 대신, 브라우저·조건·눈에 보이는 결과를 한 문장에 담은 구체적인 항목을 쓰라는 것이다. 개발에 쓰는 브라우저 하나만 보면 이런 차이는 전부 보이지 않는다는 점이 출발점이다.</p><blockquote>\"A checklist built from your own past failures is going to be far sharper than a generic one.\"<cite>Smashing Magazine</cite></blockquote><h3>왜 중요한가</h3><p>글이 든 사례는 하나같이 실제 사용자 피해로 이어지는 것들이다. \"10-03-2024\"를 new Date()에 넘기면 Chromium과 Firefox는 10월 3일로 읽고 Safari는 Invalid Date를 돌려줘, 예약 날짜가 틀리거나 폼이 아예 제출되지 않는다. 휴대폰에서 100vh는 툴바가 접힌 상태 기준이라 iPhone 16에서는 82px, Pixel 9에서는 56px이 툴바 뒤에 가려지고, Windows의 Chrome·Edge에서는 100vw가 스크롤바 폭 15px만큼 가로 스크롤을 만든다. 모두 맥북 데스크톱 리뷰에서는 드러나지 않는 버그다.</p><h3>실무 적용</h3><p>당장 반영할 수 있는 항목은 분명하다. 시스템 간 날짜는 ISO 8601로 주고받고 사용자 입력 날짜는 명시적 포맷으로 파싱하며, 전체 높이 섹션은 100svh·100dvh를, 전체 폭 섹션은 100vw 대신 width: 100%를 쓴다. 그리고 QA 체크리스트를 \"실제 iPhone에서 Safari 툴바가 펼쳐진 상태로 하단 고정 버튼이 보인다\"처럼 기기·조건·결과 형식으로 다시 쓰고, Chrome 개발자 도구의 기기 모드는 어디까지나 근사치이므로 실기기 확인을 대체하지 않는다는 점을 팀 규칙으로 둔다.</p><h3>교차 참고</h3><ul><li><a href=\"https://smashingmagazine.com/2026/11/ai-sped-up-build-how-can-accessibility-testing-keep-up/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Smashing Magazine: AI Sped Up The Build: How Can Accessibility Testing Keep Up?</a> — AI로 빨라진 구현 속도에 맞춰 접근성 테스트를 어떻게 릴리스 과정에 붙일지 다룬 글로, 테스트 자동화라는 같은 고민을 공유한다.</li><li><a href=\"https://smashingmagazine.com/2026/11/modern-css-might-make-your-front-end-more-complex/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Smashing Magazine: Modern CSS Might Make Your Front-End More Complex</a> — 새 CSS 기능이 늘수록 브라우저별 지원 차이와 검증 부담도 커진다는 점을 짚은 글.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 이 글의 가장 큰 가치를 '체크리스트는 사고 기록'이라는 관점에서 찾는다. 프로젝트마다 들어온 브라우저 관련 문의를 기기·조건·결과 한 줄로 남겨 두면, 그 목록이 곧 다음 프로젝트의 QA 기준이 된다. 특히 랜딩 페이지의 하단 고정 CTA와 예약·문의 폼은 전환과 직결되므로, 실제 iPhone과 Android 기기 확인을 출시 전 필수 단계로 고정해 두는 것이 가장 비용 대비 효과가 큰 투자다.</p>",
+    "source": "Smashing Magazine",
+    "sourceUrl": "https://smashingmagazine.com/2026/12/building-personal-cross-browser-testing-checklist/",
+    "tags": ["Cross-Browser Testing", "CSS", "QA"],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-02-dr-tulu-2-open-deep-research-agent",
+    "category": "ai",
+    "date": "2026-12-02",
+    "title": "Ai2 DR Tulu 2, 시뮬레이션으로 키운 4B 리서치 에이전트",
+    "rawTitle": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+    "summary": "Ai2가 오프라인 시뮬레이션 검색 환경에서 학습한 4B 오픈 딥리서치 에이전트 DR Tulu 2와 환경 생성 프레임워크 DR-Anything을 공개했다.",
+    "bodyHtml": "<p>Allen Institute for AI(Ai2)가 12월 1일 Hugging Face 블로그를 통해 오픈 딥리서치 에이전트 DR Tulu 2와, 그 학습 환경을 자동으로 만들어 주는 프레임워크 DR-Anything을 공개했다. 40억(4B) 파라미터에 증류 없이 학습한 DR-Tulu2-4B는 일반 웹·금융·과학 리서치를 아우르는 10개 벤치마크 중 9개에서 오픈 딥리서치 에이전트 최고 성능을 기록했다고 Ai2는 밝혔다. 모델 가중치, 방법론, 학습 인프라와 시뮬레이션 환경까지 모두 공개했다.</p><blockquote>\"Training in these simulated environments transfers to searching on the live web with no observed sim-to-real gap.\"<cite>Ai2 (Hugging Face Blog)</cite></blockquote><h3>왜 중요한가</h3><p>딥리서치 에이전트를 강화학습으로 훈련하려면 한 번의 과제에 100회 넘는 검색이 필요하고, 학습 한 번에 약 1천만 건의 검색 쿼리가 쌓인다. 첫 DR Tulu는 검색 API 비용만 학습 1회당 약 5천 달러가 들었는데, DR-Anything은 문서를 미리 모아 로컬에서 검색을 서빙해 같은 실험의 검색 비용을 4,548달러에서 17.52달러로, 검색 대기 시간을 평균 186초에서 0.8초로 줄였다. 덕분에 12만 8천 토큰 컨텍스트와 과제당 최대 150회의 도구 호출이라는 긴 호흡의 학습이 가능해졌고, 결과적으로 가장 강한 오픈 베이스라인보다 평균 9.7점 높은 성능을 냈다.</p><h3>실무 적용</h3><p>눈여겨볼 점은 문서 묶음과 소수의 시드 질문만으로 학습 질문·채점 기준·검색 환경을 자동 생성한다는 구조다. Ai2 실험에서는 질문 100개 정도로도 새로운 리서치 과제 성능이 개선됐다. 금융·과학처럼 특정 문서 집합이 중요한 도메인이라면, 상용 웹검색 API에 의존하지 않고 사내 문서로 소형 리서치 에이전트를 맞춤 학습하는 길이 현실적인 선택지로 열린 셈이다.</p><h3>교차 참고</h3><ul><li><a href=\"https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face (IBM Research): Harness Engineering Through Configuration: What VAKRA Taught CUGA</a> — 같은 GPT-OSS-120B 모델로 하네스만 개선해 멀티홉 과제 성공률을 19%에서 52.8%로 끌어올린 사례로, '모델 밖'의 설계가 에이전트 성능을 좌우한다는 같은 흐름을 보여 준다.</li><li><a href=\"https://huggingface.co/blog/agentic-evals\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: How to build and maintain an agentic evaluation</a> — 에이전트 평가를 어떻게 설계하고 유지할지 다룬 글로, DR Tulu 2의 벤치마크 수치를 읽을 때 함께 볼 만하다.</li></ul><h3>Wemeet의 관점</h3><p>DR Tulu 2가 던지는 메시지는 '큰 모델'보다 '좋은 학습 환경'이 경쟁력이 된다는 것이다. 4B 모델이 훨씬 큰 모델 기반 에이전트를 앞섰다는 결과는, 웹 서비스에 리서치·검색형 AI 기능을 붙일 때 비용과 응답 속도를 크게 낮출 여지를 보여 준다. Wemeet은 고객사의 자체 콘텐츠·문서를 기반으로 한 사내 검색·요약 기능을 설계할 때, 이런 소형 오픈 에이전트를 우선 검토 대상에 올릴 계획이다.</p>",
+    "source": "Hugging Face",
+    "sourceUrl": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "tags": ["AI Agents", "Deep Research", "Open Source AI"],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-01-open-ended-vs-closed-questions",
     "category": "design",
     "date": "2026-12-01",
