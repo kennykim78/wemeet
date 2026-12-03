@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { normalizeSourceUrl } from './check-duplicates.mjs';
 import { SITE_URL, MAIN_PAGES, ORG, INDEXNOW_KEY } from './seo-config.mjs';
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -99,8 +100,9 @@ export function indexPosts(posts) {
   const bySource = new Map();
   const canonicalId = new Map();
   for (const p of oldestFirst) {
-    if (p.sourceUrl && !bySource.has(p.sourceUrl)) bySource.set(p.sourceUrl, p.id);
-    canonicalId.set(p.id, p.sourceUrl ? bySource.get(p.sourceUrl) : p.id);
+    const source = p.sourceUrl && normalizeSourceUrl(p.sourceUrl);
+    if (source && !bySource.has(source)) bySource.set(source, p.id);
+    canonicalId.set(p.id, source ? bySource.get(source) : p.id);
   }
   const listed = oldestFirst.filter((p) => canonicalId.get(p.id) === p.id).reverse();
   return { all, listed, canonicalId };

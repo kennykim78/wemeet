@@ -264,3 +264,11 @@ test('client list data is rebuilt from the JSON canonical set (no stale or dupli
   new Function('window', renderInsightsData(listed))(window);
   assert.deepEqual(window.INSIGHTS.map((p) => p.id).sort(), ['old', 'twice']);
 });
+
+test('indexPosts treats www / trailing-slash variants of a source as the same article', () => {
+  const { canonicalId } = indexPosts([
+    mk(1, { id: 'first', date: '2026-10-07', sourceUrl: 'https://smashingmagazine.com/2026/10/n/' }),
+    mk(2, { id: 'second', date: '2026-10-20', sourceUrl: 'https://www.smashingmagazine.com/2026/10/n' }),
+  ]);
+  assert.equal(canonicalId.get('second'), 'first');
+});
