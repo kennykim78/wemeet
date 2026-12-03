@@ -84,32 +84,68 @@ export function articleInnerHtml(post) {
   );
 }
 
-export function renderInsightPage(post, template) {
-  const canonical = abs('/insight/' + post.id + '/');
-  const title = post.title + ' — Wemeet Insights';
+export const ARCHIVE_PAGE_SIZE = 30;
+const LIST_PAGE_CARDS = 20;
+const insightPath = (id) => '/insight/' + id + '/';
+const archivePath = (n) => (n === 1 ? '/insight/' : '/insight/page/' + n + '/');
 
-  // Existing social/title metas to strip (we inject fresh per-post versions below).
+// all: one entry per id. canonicalId: id -> id of the earliest post sharing its sourceUrl.
+// listed: canonical posts only, newest first (what sitemap, archive and related links use).
+export function indexPosts(posts) {
+  const all = [...new Map(posts.map((p) => [p.id, p])).values()];
+  const oldestFirst = all.slice().sort(
+    (a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id))
+  );
+  const bySource = new Map();
+  const canonicalId = new Map();
+  for (const p of oldestFirst) {
+    if (p.sourceUrl && !bySource.has(p.sourceUrl)) bySource.set(p.sourceUrl, p.id);
+    canonicalId.set(p.id, p.sourceUrl ? bySource.get(p.sourceUrl) : p.id);
+  }
+  const listed = oldestFirst.filter((p) => canonicalId.get(p.id) === p.id).reverse();
+  return { all, listed, canonicalId };
+}
+
+// Newer + older neighbour (so articles form an unbroken chain) plus up to 4 closest by tags/category.
+export function relatedPosts(post, listed) {
+  const at = listed.findIndex((p) => p.id === post.id);
+  const picked = at < 0 ? [] : [listed[at - 1], listed[at + 1]].filter(Boolean);
+  const taken = new Set([post.id, ...picked.map((p) => p.id)]);
+  const tags = new Set(post.tags || []);
+  const score = (p) =>
+    (p.tags || []).filter((t) => tags.has(t)).length * 2 + (p.category === post.category ? 1 : 0);
+  const similar = listed
+    .filter((p) => !taken.has(p.id) && score(p) > 0)
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 4);
+  return picked.concat(similar);
+}
+
+const linkItem = (p) =>
+  '<li><a href="' + insightPath(p.id) + '">' + esc(p.title) + '</a> ' +
+  '<span class="card-date">' + esc(fmtDate(p.date)) + '</span></li>';
+
+function relatedHtml(related) {
+  return (
+    '<nav class="insight-related" aria-label="관련 글" style="margin-top:3rem;line-height:1.9">' +
+    '<h2>함께 읽기 좋은 인사이트</h2>' +
+    '<ul>' + related.map(linkItem).join('') + '</ul>' +
+    '<p><a href="/insight/">전체 인사이트 글 보기 →</a></p>' +
+    '</nav>'
+  );
+}
+
+// Fills the insight.html shell with per-page head tags and article markup. Static pages
+// need neither insights.js nor its data file, so both script tags are dropped.
+function fillShell(template, { title, head, article, after = '', globals = '', label }) {
+  // Existing social/title metas to strip (we inject fresh per-page versions below).
   const stripKeys = ['og:title', 'og:description', 'og:image', 'og:type', 'twitter:title', 'twitter:description'];
 
-  const headInjection = [
-    '<meta name="description" content="' + esc(post.summary) + '" />',
-    '<meta property="og:title" content="' + esc(title) + '" />',
-    '<meta property="og:description" content="' + esc(post.summary) + '" />',
-    '<meta property="og:type" content="article" />',
-    '<meta property="og:url" content="' + canonical + '" />',
-    '<meta property="og:image" content="' + abs(ORG.image) + '" />',
-    '<meta name="twitter:title" content="' + esc(title) + '" />',
-    '<meta name="twitter:description" content="' + esc(post.summary) + '" />',
-    '<link rel="canonical" href="' + canonical + '" />',
-    articleJsonLd(post, canonical),
-    breadcrumbJsonLd(post, canonical),
-  ].join('\n');
-
   let html = template;
-  // 1) base tag so root-relative assets resolve from /insight/<id>/
+  // 1) base tag so root-relative assets resolve from /insight/...
   html = html.replace(/<head>/i, '<head>\n<base href="/" />');
   // 2) title
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + esc(title) + '</title>');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => '<title>' + esc(title) + '</title>');
   // 3) strip existing social/title metas (tolerant of multi-line tags), then inject fresh set
   for (const key of stripKeys) {
     const re = new RegExp('<meta\\b[^>]*(?:property|name)="' + key + '"[^>]*>', 'gi');
@@ -117,23 +153,100 @@ export function renderInsightPage(post, template) {
   }
   // Strip any existing canonical (the SPA shell has one pointing at the list page).
   html = html.replace(/<link\b[^>]*rel="canonical"[^>]*>/gi, '');
-  html = html.replace(/<\/head>/i, headInjection + '\n</head>');
-  // 4) server-render the article body (fail loudly if the template changed)
-  const beforeArticle = html;
-  html = html.replace(
-    /(<article[^>]*id="insightArticle"[^>]*>)[\s\S]*?(<\/article>)/i,
-    '$1' + articleInnerHtml(post) + '$2'
-  );
-  if (html === beforeArticle) {
-    throw new Error('renderInsightPage: #insightArticle not found in template for ' + post.id);
+  html = html.replace(/<\/head>/i, () => head.join('\n') + '\n</head>');
+  // 4) server-render the article (fail loudly if the template changed)
+  const articleRe = /(<article[^>]*id="insightArticle"[^>]*>)[\s\S]*?(<\/article>)/i;
+  if (!articleRe.test(html)) {
+    throw new Error('renderInsightPage: #insightArticle not found in template for ' + label);
   }
-  // 5) prerender flag so insights.js does not clobber server HTML
-  html = html.replace(
-    /<\/body>/i,
-    '<script>window.__INSIGHT_PRERENDERED__=true;window.__INSIGHT_ID__=' +
-      JSON.stringify(post.id) + ';</script>\n</body>'
-  );
+  html = html.replace(articleRe, (_, open, close) => open + article + close + after);
+  html = html.replace(/<script\b[^>]*src="\/?js\/insights(?:-data)?\.js"[^>]*><\/script>/gi, '');
+  if (globals) html = html.replace(/<\/body>/i, () => '<script>' + globals + '</script>\n</body>');
   return html;
+}
+
+function socialHead(title, description, canonical, type) {
+  return [
+    '<meta name="description" content="' + esc(description) + '" />',
+    '<meta property="og:title" content="' + esc(title) + '" />',
+    '<meta property="og:description" content="' + esc(description) + '" />',
+    '<meta property="og:type" content="' + type + '" />',
+    '<meta property="og:url" content="' + canonical + '" />',
+    '<meta property="og:image" content="' + abs(ORG.image) + '" />',
+    '<meta name="twitter:title" content="' + esc(title) + '" />',
+    '<meta name="twitter:description" content="' + esc(description) + '" />',
+    '<link rel="canonical" href="' + canonical + '" />',
+  ];
+}
+
+export function renderInsightPage(post, template, { related = [], canonicalId = post.id } = {}) {
+  const canonical = abs(insightPath(canonicalId));
+  const title = post.title + ' — Wemeet Insights';
+  return fillShell(template, {
+    title,
+    head: [
+      ...socialHead(title, post.summary, canonical, 'article'),
+      articleJsonLd(post, canonical),
+      breadcrumbJsonLd(post, canonical),
+    ],
+    article: articleInnerHtml(post),
+    after: related.length ? '\n' + relatedHtml(related) : '',
+    globals: 'window.__INSIGHT_PRERENDERED__=true;window.__INSIGHT_ID__=' + JSON.stringify(post.id) + ';',
+    label: post.id,
+  });
+}
+
+// Crawlable hub: every article is reachable through plain <a> links within two clicks.
+export function renderArchivePages(listed, template) {
+  const total = Math.max(1, Math.ceil(listed.length / ARCHIVE_PAGE_SIZE));
+  return Array.from({ length: total }, (_, i) => {
+    const n = i + 1;
+    const path = archivePath(n);
+    const suffix = n === 1 ? '' : ' (' + n + '페이지)';
+    const title = '인사이트 전체 글' + suffix + ' — Wemeet Insights';
+    const description = 'Wemeet이 한국어로 정리한 디자인·AI 인사이트 전체 글 목록' + suffix + '.';
+    const pager = Array.from({ length: total }, (_, j) =>
+      j + 1 === n
+        ? '<strong aria-current="page">' + n + '</strong>'
+        : '<a href="' + archivePath(j + 1) + '">' + (j + 1) + '</a>'
+    ).join(' · ');
+    const article =
+      '<div class="insight-head"><h1 class="insight-title">인사이트 전체 글' + esc(suffix) + '</h1></div>' +
+      '<div class="insight-body"><ul>' +
+      listed.slice(i * ARCHIVE_PAGE_SIZE, n * ARCHIVE_PAGE_SIZE).map(linkItem).join('') +
+      '</ul><nav aria-label="페이지 이동">' + pager + '</nav></div>';
+    const html = fillShell(template, {
+      title,
+      head: socialHead(title, description, abs(path), 'website'),
+      article,
+      label: path,
+    });
+    return { path, html };
+  });
+}
+
+// Server-renders the newest cards into insights.html (js/insights.js redraws the grid on load)
+// and adds a permanent link to the archive outside the grid.
+export function injectInsightsList(html, listed) {
+  const gridRe = /<ul id="insightsGrid">\s*<\/ul>/;
+  if (!gridRe.test(html)) throw new Error('injectInsightsList: empty #insightsGrid not found');
+  const cards = listed.slice(0, LIST_PAGE_CARDS).map((p) =>
+    '<li class="insight-card no-thumb"><a href="' + insightPath(p.id) + '"><div class="card-body">' +
+    '<div class="card-meta"><span class="card-cat" data-cat="' + esc(p.category) + '">' +
+    esc(catLabel(p.category)) + '</span><span class="card-date">' + esc(fmtDate(p.date)) + '</span></div>' +
+    '<h3 class="card-title">' + esc(p.title) + '</h3>' +
+    '<p class="card-summary">' + esc(p.summary) + '</p></div></a></li>'
+  ).join('');
+  return html.replace(
+    gridRe,
+    () => '<ul id="insightsGrid">' + cards + '</ul>\n' +
+      '<p class="insights-archive-link"><a href="/insight/">전체 인사이트 글 보기 →</a></p>'
+  );
+}
+
+// js/insights.js redraws the list from this data, so it must match what the server rendered.
+export function renderInsightsData(listed) {
+  return 'window.INSIGHTS = ' + JSON.stringify(listed) + ';\n';
 }
 
 export function renderSitemap(posts) {
@@ -148,7 +261,7 @@ export function renderSitemap(posts) {
         '<priority>' + pg.priority + '</priority></url>'
     );
   }
-  for (const p of posts) {
+  for (const p of indexPosts(posts).listed) {
     urls.push(
       '  <url><loc>' + abs('/insight/' + p.id + '/') + '</loc>' +
         '<lastmod>' + p.date + '</lastmod>' +
@@ -174,8 +287,7 @@ export function renderRobots() {
 }
 
 export function renderLlms(posts) {
-  const sorted = posts.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  const recent = sorted.slice(0, 20);
+  const recent = indexPosts(posts).listed.slice(0, 20);
   const out = [];
   out.push('# Wemeet');
   out.push('');
@@ -212,13 +324,27 @@ export function main(distDir = join(projectRoot, 'dist')) {
   }
   const template = readFileSync(templatePath, 'utf8');
 
+  const { all, listed, canonicalId } = indexPosts(posts);
   let pageCount = 0;
-  for (const post of posts) {
+  for (const post of all) {
     const outDir = join(distDir, 'insight', post.id);
     mkdirSync(outDir, { recursive: true });
-    writeFileSync(join(outDir, 'index.html'), renderInsightPage(post, template));
+    const html = renderInsightPage(post, template, {
+      related: relatedPosts(post, listed),
+      canonicalId: canonicalId.get(post.id),
+    });
+    writeFileSync(join(outDir, 'index.html'), html);
     pageCount += 1;
   }
+  for (const page of renderArchivePages(listed, template)) {
+    const outDir = join(distDir, ...page.path.split('/').filter(Boolean));
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(join(outDir, 'index.html'), page.html);
+  }
+  const listPath = join(distDir, 'insights.html');
+  writeFileSync(listPath, injectInsightsList(readFileSync(listPath, 'utf8'), listed));
+  mkdirSync(join(distDir, 'js'), { recursive: true });
+  writeFileSync(join(distDir, 'js', 'insights-data.js'), renderInsightsData(listed));
   writeFileSync(join(distDir, 'sitemap.xml'), renderSitemap(posts));
   writeFileSync(join(distDir, 'robots.txt'), renderRobots());
   writeFileSync(join(distDir, 'llms.txt'), renderLlms(posts));

@@ -146,3 +146,121 @@ test('renderLlms leads with Wemeet summary and lists recent posts', () => {
   assert.match(txt, /https:\/\/wemeet\.co\.kr\/consulting\.html/);
   assert.equal((txt.match(/\/insight\/p\d+\//g) || []).length, 20);
 });
+
+import { readFileSync } from 'node:fs';
+import { indexPosts, relatedPosts, renderArchivePages, injectInsightsList, ARCHIVE_PAGE_SIZE } from './build-seo.mjs';
+
+const mk = (n, extra = {}) => ({
+  id: 'p' + String(n).padStart(3, '0'), category: n % 2 ? 'ai' : 'design',
+  date: '2026-0' + (1 + (n % 8)) + '-10', title: 'T' + n, summary: 'S' + n,
+  sourceUrl: 'https://s.com/' + n, tags: ['t' + (n % 3)], ...extra,
+});
+
+test('indexPosts drops repeated ids and maps a re-used sourceUrl to the earliest post', () => {
+  const posts = [
+    mk(1, { id: 'new', date: '2026-09-30', sourceUrl: 'https://s.com/x' }),
+    mk(2, { id: 'old', date: '2026-09-20', sourceUrl: 'https://s.com/x' }),
+    mk(3, { id: 'twice' }), mk(3, { id: 'twice' }),
+  ];
+  const { all, listed, canonicalId } = indexPosts(posts);
+  assert.equal(all.length, 3);
+  assert.deepEqual(listed.map((p) => p.id).sort(), ['old', 'twice']);
+  assert.equal(canonicalId.get('new'), 'old');
+  assert.equal(canonicalId.get('old'), 'old');
+});
+
+test('indexPosts never merges posts that have no sourceUrl', () => {
+  assert.equal(indexPosts([{ id: 'a', date: '2026-01-01' }, { id: 'b', date: '2026-01-02' }]).listed.length, 2);
+});
+
+test('sitemap lists each canonical article exactly once', () => {
+  const posts = [
+    mk(1, { id: 'new', date: '2026-09-30', sourceUrl: 'https://s.com/x' }),
+    mk(2, { id: 'old', date: '2026-09-20', sourceUrl: 'https://s.com/x' }),
+    mk(3, { id: 'twice' }), mk(3, { id: 'twice' }),
+  ];
+  const xml = renderSitemap(posts);
+  assert.equal((xml.match(/\/insight\/twice\//g) || []).length, 1);
+  assert.doesNotMatch(xml, /\/insight\/new\//);
+});
+
+test('a re-used-source article points its canonical at the original', () => {
+  const out = renderInsightPage(SAMPLE, FAKE_TEMPLATE, { canonicalId: 'orig' });
+  assert.match(out, /rel="canonical" href="https:\/\/wemeet\.co\.kr\/insight\/orig\/"/);
+  assert.equal((out.match(/rel="canonical"/g) || []).length, 1);
+});
+
+test('article pages carry crawlable related-article links outside the article body', () => {
+  const posts = Array.from({ length: 12 }, (_, i) => mk(i + 1));
+  const { listed } = indexPosts(posts);
+  const related = relatedPosts(listed[5], listed);
+  const ids = related.map((p) => p.id);
+  assert.ok(ids.includes(listed[4].id) && ids.includes(listed[6].id), 'newer and older neighbours');
+  assert.ok(!ids.includes(listed[5].id));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(ids.length <= 6);
+  const out = renderInsightPage(listed[5], FAKE_TEMPLATE, { related });
+  assert.match(out, /<\/article>\s*<nav class="insight-related"/);
+  assert.match(out, new RegExp('href="/insight/' + ids[0] + '/"'));
+  assert.match(out, /href="\/insight\/"/);
+});
+
+test('prerendered article pages do not download the 1MB data script', () => {
+  const tpl = FAKE_TEMPLATE.replace('<script src="js/insights.js">', '<script src="js/insights-data.js"></script><script src="js/insights.js">');
+  assert.doesNotMatch(renderInsightPage(SAMPLE, tpl), /js\/insights(-data)?\.js/);
+});
+
+test('archive pages link every listed article and have self canonicals', () => {
+  const posts = Array.from({ length: ARCHIVE_PAGE_SIZE * 2 + 3 }, (_, i) => mk(i + 1));
+  const { listed } = indexPosts(posts);
+  const pages = renderArchivePages(listed, FAKE_TEMPLATE);
+  assert.deepEqual(pages.map((p) => p.path), ['/insight/', '/insight/page/2/', '/insight/page/3/']);
+  const joined = pages.map((p) => p.html).join('');
+  for (const p of listed) assert.ok(joined.includes('href="/insight/' + p.id + '/"'), p.id);
+  for (const pg of pages) {
+    assert.ok(pg.html.includes('rel="canonical" href="https://wemeet.co.kr' + pg.path + '"'));
+    assert.equal((pg.html.match(/rel="canonical"/g) || []).length, 1);
+    for (const other of pages) if (other !== pg) assert.ok(pg.html.includes('href="' + other.path + '"'));
+    assert.doesNotMatch(pg.html, /js\/insights(-data)?\.js/);
+  }
+  assert.match(pages[1].html, /<title>[^<]*2페이지[^<]*<\/title>/);
+});
+
+test('injectInsightsList server-renders latest cards and an archive link into the list page', () => {
+  const { listed } = indexPosts(Array.from({ length: 30 }, (_, i) => mk(i + 1)));
+  const out = injectInsightsList('<section><ul id="insightsGrid"></ul></section>', listed);
+  assert.equal((out.match(/<li class="insight-card/g) || []).length, 20);
+  assert.match(out, new RegExp('<ul id="insightsGrid">.*href="/insight/' + listed[0].id + '/"'));
+  assert.match(out, /<\/ul>\s*<p class="insights-archive-link"><a href="\/insight\/"/);
+  assert.throws(() => injectInsightsList('<div></div>', listed), /insightsGrid/);
+});
+
+const nginx = readFileSync(new URL('../nginx.conf', import.meta.url), 'utf8');
+
+test('nginx never emits absolute redirects (they leaked http://…:8080)', () => {
+  assert.match(nginx, /absolute_redirect\s+off;/);
+});
+
+test('nginx consolidates www, legacy ?id= and /index.html with 301s', () => {
+  assert.match(nginx, /www\.wemeet\.co\.kr[\s\S]*?return 301 https:\/\/wemeet\.co\.kr\$request_uri;/);
+  assert.match(nginx, /return 301 \/insight\/\$arg_id\/;/);
+  assert.match(nginx, /\$request_uri ~ "\^\/index/);
+});
+
+test('site header links the home page as / rather than /index.html', () => {
+  const header = readFileSync(new URL('../inc/header.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(header, /href="index\.html"/);
+});
+
+import { renderInsightsData } from './build-seo.mjs';
+
+test('client list data is rebuilt from the JSON canonical set (no stale or duplicate cards)', () => {
+  const { listed } = indexPosts([
+    mk(1, { id: 'new', date: '2026-09-30', sourceUrl: 'https://s.com/x' }),
+    mk(2, { id: 'old', date: '2026-09-20', sourceUrl: 'https://s.com/x' }),
+    mk(3, { id: 'twice' }), mk(3, { id: 'twice' }),
+  ]);
+  const window = {};
+  new Function('window', renderInsightsData(listed))(window);
+  assert.deepEqual(window.INSIGHTS.map((p) => p.id).sort(), ['old', 'twice']);
+});
