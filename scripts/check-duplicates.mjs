@@ -10,10 +10,9 @@ export const DEDUP_SINCE = '2026-12-04';
 export function normalizeSourceUrl(url) {
   if (!URL.canParse(url)) return String(url);
   const u = new URL(url);
-  for (const key of [...u.searchParams.keys()]) {
-    if (key.startsWith('utm_')) u.searchParams.delete(key);
-  }
-  return u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + u.search;
+  // Always re-serialise, so URLs with and without utm params encode the rest identically.
+  const query = new URLSearchParams([...u.searchParams].filter(([key]) => !key.startsWith('utm_'))).toString();
+  return u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + (query ? '?' + query : '');
 }
 
 export function findNewDuplicates(posts) {
