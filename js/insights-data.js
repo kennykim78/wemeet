@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-04-definition-of-user-experience",
+    "category": "design",
+    "date": "2026-12-04",
+    "title": "UX의 정의, 다시 읽는 노먼·닐슨의 원칙",
+    "rawTitle": "The Definition of User Experience (UX)",
+    "summary": "돈 노먼과 제이콥 닐슨이 정리한 UX의 정의는 UI·사용성보다 넓은, 회사와의 모든 접점을 아우르는 개념이다.",
+    "bodyHtml": "<p>Nielsen Norman Group의 대표 글 「The Definition of User Experience (UX)」는 돈 노먼과 제이콥 닐슨이 1998년에 처음 정리한 뒤 지금까지 UX라는 말의 기준점 역할을 해 왔다. 글은 UX를 최종 사용자가 한 회사와 그 서비스·제품과 맺는 상호작용의 모든 측면으로 정의하고, 이를 사용자 인터페이스나 사용성과 분명히 구분한다. AI 기능과 에이전트가 쏟아지는 지금, 'UX가 무엇을 책임지는가'를 다시 확인하기에 좋은 출발점이다.</p><blockquote>\"The first requirement for an exemplary user experience is to meet the exact needs of the customer, without fuss or bother.\"<cite>Nielsen Norman Group</cite></blockquote><h3>왜 중요한가</h3><p>글이 강조하는 핵심은 UX가 화면 하나의 완성도로 결정되지 않는다는 점이다. 영화 리뷰 사이트의 검색 UI가 완벽해도 데이터베이스에 대형 스튜디오 작품만 있다면 사용자 경험은 나쁘다는 예시처럼, 경험은 콘텐츠·서비스 운영·마케팅까지 포함한 전체의 결과다. 또한 사용성은 UI의 품질 속성(배우기 쉬움, 효율, 만족감 등)이고 UX는 그보다 넓은 개념이라는 구분은 지금도 팀 간 역할을 정리할 때 유효하다.</p><h3>실무 적용</h3><p>웹사이트 리뉴얼에서 흔히 '디자인을 새로 하면 경험이 좋아진다'고 기대하지만, 이 정의에 따르면 고객의 실제 필요를 정확히 채우는 콘텐츠·기능·응대 흐름이 먼저다. 기획 단계에서 화면 목록보다 '사용자가 이 사이트에서 해결하려는 일'을 먼저 정의하고, 엔지니어링·마케팅·그래픽·인터페이스 디자인이 한 경험으로 맞물리는지 점검하는 체크리스트를 두는 것이 좋다. 체크리스트에 고객 요구를 충족하는 것 이상의 단순함과 우아함이 있는지도 함께 묻는다.</p><h3>교차 참고</h3><ul><li><a href=\"https://www.nngroup.com/articles/usability-101-introduction-to-usability/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Usability 101: Introduction to Usability</a> — 본문이 직접 연결하는 사용성의 정의로, UX와 사용성의 범위 차이를 이해하는 짝 글이다.</li><li><a href=\"https://www.nngroup.com/articles/ux-basics-study-guide/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: UX Basics: Study Guide</a> — UX 기초 개념을 주제별로 묶은 학습 가이드로, 팀 온보딩 자료로 활용하기 좋다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 이 오래된 정의가 오히려 AI 시대에 더 날카로워졌다고 본다. 챗봇이나 자동화 기능을 붙여도 고객의 '정확한 필요'를 번거로움 없이 해결하지 못하면 경험은 나아지지 않는다. 우리는 고객사 프로젝트를 시작할 때 UI 시안보다 먼저 고객 여정 전체에서 막히는 지점을 찾는 것을 기본 순서로 삼고 있다.</p>",
+    "source": "Nielsen Norman Group",
+    "sourceUrl": "https://www.nngroup.com/articles/definition-user-experience/",
+    "tags": [
+      "UX",
+      "Usability",
+      "UX Fundamentals"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-04-medgemma-2-open-health-model",
+    "category": "ai",
+    "date": "2026-12-04",
+    "title": "구글, 오프라인 의료 AI 오픈 모델 MedGemma 2 공개",
+    "rawTitle": "Introducing MedGemma 2: our most advanced open model for healthcare",
+    "summary": "Gemma 4 기반 의료 특화 오픈 모델 MedGemma 2가 26B MoE와 온디바이스용 E4B 두 가지로 공개됐다.",
+    "bodyHtml": "<p>구글이 12월 3일 의료 특화 오픈 모델 MedGemma 2를 공개했다. Gemma 4를 바탕으로 확장된 임상 지식을 학습했으며, 추론 시 4B 파라미터만 활성화하는 26B MoE 모델과 휴대폰·태블릿·노트북에서 돌아가는 온디바이스용 E4B 모델 두 가지로 나왔다. 2025년 첫 버전은 18개월 동안 1,000만 회 이상 다운로드되고 1,000개가 넘는 파생 모델을 낳았다고 구글은 밝혔다.</p><blockquote>\"개발자는 이제 MedGemma 2로 임상의가 환자 이력을 조회하고 … 병원 가이드라인을 인용할 수 있는, 완전히 오프라인으로 동작하는 맞춤형 임상 도구를 만들 수 있다.\"<cite>Google Blog (번역)</cite></blockquote><h3>왜 중요한가</h3><p>이번 버전의 초점은 '환자 데이터가 있는 곳에서 실행되는' 의료 AI다. FHIR 전자의무기록을 다루는 도구 사용, 가이드라인에 따라 임상 점수를 계산하는 코드 생성, 기관 가이드라인이나 PubMed 구절 인용 같은 기능을 오픈 모델로 제공해, 민감한 데이터를 외부로 보내지 않고도 임상 보조 도구를 만들 수 있게 했다. 다만 발표문에는 벤치마크 수치가 없고, 임상의 감독과 현장 검증을 전제로 설계됐다고 명시돼 있다.</p><h3>실무 적용</h3><p>모델은 Hugging Face, llama.cpp, Ollama, Unsloth, MLX, LiteRT-LM 등 익숙한 경로로 바로 받아 쓸 수 있고, Google Cloud에서도 배포할 수 있다. 의료·헬스케어 고객사의 웹·앱을 만드는 팀이라면 E4B를 활용한 오프라인 문진 보조나 내부 가이드라인 검색처럼 개인정보 부담이 적은 시나리오부터 시험해 볼 만하다. 결과물은 반드시 '진단'이 아닌 '임상의 보조'로 UI 문구와 흐름을 설계해야 한다.</p><h3>교차 참고</h3><ul><li><a href=\"https://research.google/blog/medgemma-our-most-capable-open-models-for-health-ai-development/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google Research: MedGemma 첫 공개 글</a> — 2025년 첫 MedGemma 발표로, 이번 2세대가 무엇을 확장했는지 비교하는 기준점이다.</li><li><a href=\"https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google Blog: Introducing mid-conversation instructions in the Gemini API</a> — 같은 날 공개된 기능으로, 대화 도중 시스템 지시와 도구를 바꾸면서도 프롬프트 캐시를 유지할 수 있어 에이전트형 서비스 설계에 참고가 된다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 MedGemma 2를 '규제 산업도 오픈 모델로 AI를 도입할 수 있다'는 신호로 본다. 클라우드 API로는 넘기 어려웠던 개인정보 장벽을 온디바이스 실행이 낮춰 주기 때문이다. 다만 의료 영역에서는 모델 성능보다 책임 소재와 고지 문구가 먼저이므로, 우리는 관련 프로젝트에서 출처 표시와 '전문가 확인 필요' 안내를 화면 설계의 기본 요소로 둘 것이다.</p>",
+    "source": "Google Blog",
+    "sourceUrl": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+    "tags": [
+      "MedGemma",
+      "Healthcare AI",
+      "Open Models"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-03-december-2026-wallpapers",
     "category": "design",
     "date": "2026-12-03",
