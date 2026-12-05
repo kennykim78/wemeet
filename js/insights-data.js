@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-05-better-usability-tasks",
+    "category": "design",
+    "date": "2026-12-05",
+    "title": "사용성 테스트 과제, 이렇게 쓰면 결과가 틀어진다",
+    "rawTitle": "Write Better Qualitative Usability Tasks: Top 10 Mistakes to Avoid",
+    "summary": "NN/g가 정리한 사용성 테스트 과제 작성의 10가지 실수 — 과제 문구 하나가 연구 결과를 바꾼다.",
+    "bodyHtml": "<p>Nielsen Norman Group의 에이미 셰이드(Amy Schade)가 쓴 「Write Better Qualitative Usability Tasks: Top 10 Mistakes to Avoid」는 정성 사용성 테스트에서 참가자에게 주는 '과제' 문장을 어떻게 써야 하는지 다룬 상시 가이드다. 인터페이스에 있는 단어를 그대로 쓰거나, 해야 할 단계를 미리 알려 주거나, '어떻게 하시겠어요?'라고 묻는 식의 흔한 실수 10가지를 짚는다. 테스트 자체보다 그 앞단의 문장 설계가 결과를 좌우한다는 점을 상기시키는 글이다.</p><blockquote>\"how the task is written directly impacts the success of the study\"<cite>Nielsen Norman Group</cite></blockquote><h3>왜 중요한가</h3><p>과제에 화면의 메뉴명이 그대로 들어가면 참가자는 탐색 대신 단어 찾기를 하게 되고, 팀은 '잘 찾는다'는 잘못된 결론을 얻는다. 글은 또 정보를 찾는 데서 끝나지 않고 그 정보를 활용해야 하는 과제, 짧고 현실적인 시나리오, 마케팅 문구·내부 용어를 뺀 사용자 언어를 권한다. 감정을 자극하는 설정이나 정치·건강·종교·돈처럼 민감한 소재도 피하라고 한다. 모두 참가자의 행동이 아니라 과제 문장이 결과를 만들어 버리는 위험을 줄이기 위한 장치다.</p><h3>실무 적용</h3><p>웹사이트 리뉴얼 전후로 간단한 사용성 테스트를 할 때, 과제 초안을 쓴 뒤 화면 레이블과 단어가 겹치는지부터 점검하자. '회원가입을 하세요'처럼 기능을 지시하기보다 '다음 주 상담을 예약해 보세요'처럼 사용자의 최종 목표에서 출발하면 가입·로그인 같은 중간 단계의 문제도 자연스럽게 드러난다. 시즌성 콘텐츠나 날짜가 들어간 과제는 테스트 직전에 유효한지 다시 확인한다.</p><h3>교차 참고</h3><ul><li><a href=\"https://www.nngroup.com/articles/task-scenarios-usability-testing/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Turn User Goals into Task Scenarios for Usability Testing</a> — 사용자 목표를 행동을 유도하는 시나리오로 바꾸되, 인터페이스 사용법은 드러내지 않는 방법을 다룬 짝 글이다.</li><li><a href=\"https://www.nngroup.com/articles/usability-testing-101/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Usability Testing 101</a> — 진행자·과제·참가자로 이뤄진 사용성 테스트의 기본 구조를 정리한 입문 글이다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 사용성 테스트의 품질이 참가자 수보다 과제 문장에서 먼저 갈린다고 본다. 특히 AI로 테스트 과제나 설문 문항을 빠르게 뽑아 쓰는 경우가 늘면서, 화면 문구를 그대로 베낀 과제가 섞이기 쉬워졌다. 우리는 고객사 테스트를 준비할 때 이 10가지 실수를 체크리스트로 두고, 과제 초안을 참가자 관점에서 한 번 더 소리 내어 읽어 보는 과정을 거친다.</p>",
+    "source": "Nielsen Norman Group",
+    "sourceUrl": "https://www.nngroup.com/articles/better-usability-tasks/",
+    "tags": [
+      "Usability Testing",
+      "UX Research",
+      "Task Design"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-05-qwen4-on-device-moe",
+    "category": "ai",
+    "date": "2026-12-05",
+    "title": "Qwen 4 공개, 온디바이스 겨냥한 35B MoE",
+    "rawTitle": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+    "summary": "알리바바 Qwen 팀이 토큰당 약 3.8B만 활성화하는 멀티모달 MoE 모델 Qwen4-35B-A3B를 Apache-2.0으로 공개했다.",
+    "bodyHtml": "<p>Hugging Face가 12월 4일 알리바바 Qwen 팀과 함께 Qwen 4 출시 소식을 전했다. 첫 모델 Qwen4-35B-A3B는 텍스트·이미지·영상을 입력받는 네이티브 멀티모달 MoE 모델로, 주 파라미터 약 35B 가운데 토큰당 약 3.8B만 활성화되며 컨텍스트 창은 100만 토큰이다. 라이선스는 Apache-2.0이고, BF16·FP8과 함께 GGUF(Q4_K_M·Q6_K·Q8_0), MLX용 체크포인트가 함께 공개됐다.</p><blockquote>\"Qwen4-35B-A3B brings Qwen's full next-generation hybrid design into production.\"<cite>Hugging Face</cite></blockquote><h3>왜 중요한가</h3><p>구조적으로는 Gated DeltaNet 레이어 3개와 Qwen Sparse Attention 레이어 1개를 묶은 패턴을 반복하는 하이브리드 설계에, 256개 전문가 중 8개와 공유 전문가 하나를 쓰는 MoE를 결합했다. 블로그는 훨씬 큰 Qwen 3.8 Flash Next와 비슷하거나 일부 과제에서 더 낫다고 설명하지만, 본문에 개별 벤치마크 수치는 없고 모델 카드로 안내한다. 대신 H200 한 장에서 vLLM 기준 단일 요청 약 330 tok/s, 동시 64요청 약 2,660 tok/s라는 서빙 수치와, Apple M5에서 MTP 추측 디코딩으로 생성 속도가 22% 빨라졌다는 결과를 제시했다.</p><h3>실무 적용</h3><p>transformers, llama.cpp, vLLM, SGLang, MLX, TRL 등 주요 도구가 출시 당일부터 지원하므로, 사내 서버나 고성능 노트북에서 바로 시험해 볼 수 있다. 추론 강도를 'xhigh'부터 'off'까지 조절하는 옵션이 있어, 단순 분류·요약은 낮게, 복잡한 문서 분석은 높게 두는 식으로 속도와 품질을 나눠 쓸 수 있다. 이미지·영상 입력까지 한 모델로 처리하니 상품 이미지 설명 생성이나 매뉴얼 영상 요약 같은 웹 서비스 기능을 외부 API 없이 구성하는 선택지가 생긴다.</p><h3>교차 참고</h3><ul><li><a href=\"https://huggingface.co/blog/qvac/visionpsy2-blog\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs</a> — 1B 미만 온디바이스 VLM 두 종을 Apache 2.0으로 공개했으며, 850M 모델이 26개 벤치마크 평균 69.30을 기록했다고 밝혔다.</li><li><a href=\"https://huggingface.co/blog/Arm/edge-ai-in-wonderland\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: Edge AI in wonderland</a> — Arm CPU만으로 2비트 양자화 번역 모델(약 600MB, 33개 언어)과 음성 합성을 기기 안에서 돌리는 사례를 소개한다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 Qwen 4를 '큰 모델의 능력을 작은 활성 파라미터로 쓰는' 흐름이 실무 단계에 들어섰다는 신호로 본다. 다만 벤치마크 수치가 본문이 아닌 모델 카드에만 있고 비교 대상도 자사 모델이라, 도입 전에는 우리 데이터로 직접 검증하는 과정이 필요하다. 우리는 개인정보나 사내 문서를 외부로 보내기 어려운 고객사 프로젝트에서 이런 오픈 모델을 우선 후보로 검토할 계획이다.</p>",
+    "source": "Hugging Face",
+    "sourceUrl": "https://huggingface.co/blog/qwen4",
+    "tags": [
+      "Qwen",
+      "Open Models",
+      "On-Device AI"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-04-definition-of-user-experience",
     "category": "design",
     "date": "2026-12-04",
