@@ -1,5 +1,31 @@
 [
   {
+    "id": "2026-12-06-interviewing-users-limits",
+    "category": "design",
+    "date": "2026-12-06",
+    "title": "사용자 인터뷰, 어디까지 믿어야 할까",
+    "rawTitle": "Interviewing Users",
+    "summary": "NN/g는 인터뷰가 태도·인상 탐색엔 유용하지만 과거 행동 회상이나 기능 선호 예측엔 약하다고 짚는다.",
+    "bodyHtml": "<p>NN/g의 Jakob Nielsen은 상시 가이드 글 「Interviewing Users」에서 사용자 인터뷰가 잘하는 일과 못하는 일을 구분한다. 사람들은 과거 행동을 정확히 기억하지 못하고 기억을 합리화하며, 설명만 듣고 새로운 기술이 어떻게 작동할지 상상하는 데에도 서툴다. 그래서 인터뷰는 구체적 UI 결정이 아니라 태도와 전반적 인상을 탐색하는 도구로 써야 한다는 것이 요지다.</p><blockquote>\"People can make up an opinion about anything, and they'll do so if asked.\"<cite>Nielsen Norman Group</cite></blockquote><h3>왜 중요한가</h3><p>글은 버튼 색, 드롭다운과 라디오 버튼 중 선택, 내비게이션 깊이 같은 질문은 인터뷰가 아니라 실제 디자인을 쓰는 모습을 관찰하거나 비교 테스트로 답해야 한다고 말한다. 질문을 받으면 없던 의견도 만들어 내는 '질의 효과' 때문에, 사용자가 원한다고 말한 것만 근거로 큰 디자인 변경을 하면 위험하다. 기능 수요를 물을 때 존재하지 않는 가짜 기능을 몇 개 섞어 기준선으로 삼으라는 조언도 눈에 띈다 — 사용자는 그런 기능도 칭찬하기 때문이다.</p><h3>실무 적용</h3><p>웹사이트 리뉴얼 초기 인터뷰는 \"어떤 기능이 있으면 쓰겠습니까\"보다 브랜드 인상, 가장 좋았거나 최악이었던 경험(중요 사건 기법) 같은 탐색형 질문에 집중하는 편이 낫다. 화면 구성이나 속도 체감처럼 행동으로 확인할 수 있는 항목은 프로토타입 사용성 테스트나 로그 분석으로 넘기고, 테스트 중 사용자가 자발적으로 내뱉는 말을 더 무게 있게 기록한다. 한 가지 방법만 쓸 예산이라면 글의 권고대로 인터뷰보다 사용성 테스트를 먼저 고르고, 가능하면 여러 방법으로 교차 검증한다.</p><h3>교차 참고</h3><ul><li><a href=\"https://www.nngroup.com/articles/first-rule-of-usability-dont-listen-to-users/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: First Rule of Usability? Don't Listen to Users</a> — 사용자의 말보다 실제 행동을 관찰해야 한다는 원칙을 정리한 NN/g의 대표 글.</li><li><a href=\"https://www.nngroup.com/articles/critical-incident-technique/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: The Critical Incident Technique in UX</a> — 인터뷰에서 극단적 경험을 회상하게 해 구체적 인사이트를 끌어내는 중요 사건 기법을 소개한다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 클라이언트 인터뷰와 사용자 인터뷰 모두에서 \"무엇을 원하나요\"라는 질문이 가장 위험한 질문이라고 본다. 인터뷰는 문제의 결을 파악하는 데 쓰고, 해결책의 정답은 관찰과 테스트에서 찾는 것이 우리 프로젝트 방식이다. 오래된 글이지만 AI로 리서치 속도가 빨라진 지금일수록 '말과 행동의 차이'라는 기본기가 더 중요해졌다.</p>",
+    "source": "Nielsen Norman Group",
+    "sourceUrl": "https://www.nngroup.com/articles/interviewing-users/",
+    "tags": ["User Research", "Interviews", "Usability"],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-06-ash-compact-robot-vla",
+    "category": "ai",
+    "date": "2026-12-06",
+    "title": "로봇 AI 모델 Ash, 60% 줄이고 엣지에서 구동",
+    "rawTitle": "Ash: a leading Physical AI model built for the edge",
+    "summary": "Multiverse Computing이 π0.5를 약 60% 압축한 로봇용 VLA 모델 Ash를 공개, 엣지 기기 구동과 성능 향상을 내세웠다.",
+    "bodyHtml": "<p>Multiverse Computing이 12월 4일 Hugging Face 블로그에서 로봇용 비전-언어-행동(VLA) 모델 Ash를 공개했다. Physical Intelligence의 오픈소스 모델 π0.5에 자사 압축 기술 CompactifAI를 적용한 것으로, 범용형 Ash-Droid(1.51B)와 특화형 Ash-Libero(1.46B) 두 버전 모두 원본(3.62B)보다 약 60% 작다. 가중치 파일도 7.47GB에서 약 3GB로 줄었다.</p><blockquote>\"Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory.\"<cite>Hugging Face (Multiverse Computing)</cite></blockquote><h3>왜 중요한가</h3><p>작성 팀이 직접 돌린 시뮬레이션 벤치마크에서 Ash-Droid는 RoboLab 120개 과제 41.8%(원본 30.6%), MolmoSpaces 30.8%(원본 20.5%)를 기록했고, Ash-Libero는 LIBERO-PRO에서 58.1%(원본 53.7%)를 냈다. 압축 모델이 원본보다 높게 나온 셈인데, 모두 시뮬레이션 결과이고 실제 로봇 테스트는 아직이라는 점은 본문도 밝힌다. 속도는 RTX 5080에서 53.6ms→25.7ms, 메모리는 약 7GB→3.5GB 수준으로 줄었고, 원본이 메모리 부족으로 돌지 않던 Jetson Orin Nano Super 8GB에서 약 0.2초대에 판단을 내린다.</p><h3>실무 적용</h3><p>두 모델은 Hugging Face에 공개됐고, 연 매출 2,000만 달러 미만 조직은 상업적 용도까지 무료로 쓸 수 있다(그 이상은 비상업 무료·상업 라이선스 별도). 하드웨어 스타트업이나 전시·체험형 프로젝트처럼 클라우드 연결이 불안정한 현장에서 로봇·키오스크 제어를 기기 안에서 처리하는 시나리오를 검토해 볼 만하다. 다만 도입 전에는 라이선스 조건과, 자체 환경에서의 실제 성공률을 반드시 확인해야 한다.</p><h3>교차 참고</h3><ul><li><a href=\"https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: Quantization-Aware Healing: a compressed, 4-bit model that outperforms its full-precision original</a> — 같은 팀이 앞서 압축 모델이 원본을 넘어설 수 있다고 주장한 4비트 '힐링' 접근법.</li><li><a href=\"https://huggingface.co/blog/lerobot/lerobot-release-v070\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: LeRobot v0.7.0: From Terabytes to Prompting Robots</a> — 오픈소스 로봇 학습 생태계 LeRobot의 최신 릴리스로, VLA 모델을 실제 로봇에 붙이는 도구 흐름을 보여준다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 Ash를 'AI 경량화'가 텍스트 모델을 넘어 물리 세계로 확장되는 신호로 본다. 압축 모델이 원본보다 낫다는 결과는 흥미롭지만 작성 주체가 해당 팀이고 시뮬레이션 수치뿐이라, 실제 하드웨어 검증 결과가 나올 때까지는 가능성으로 읽는 것이 맞다. 그럼에도 8GB 엣지 보드에서 로봇 모델이 돈다는 사실만으로, 웹과 실물 공간을 잇는 인터랙티브 프로젝트의 설계 선택지는 분명히 넓어졌다.</p>",
+    "source": "Hugging Face",
+    "sourceUrl": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+    "tags": ["Physical AI", "Model Compression", "Edge AI"],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-05-better-usability-tasks",
     "category": "design",
     "date": "2026-12-05",
