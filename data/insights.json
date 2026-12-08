@@ -1,5 +1,31 @@
 [
   {
+    "id": "2026-12-08-ai-moderated-interviews",
+    "category": "design",
+    "date": "2026-12-08",
+    "title": "AI가 진행하는 사용자 인터뷰, 어디까지 맡길까",
+    "rawTitle": "AI-Moderated Interviews: If, When, and How to Use Them",
+    "summary": "NN/g가 AI 인터뷰어 2종을 10명과 시험한 결과, 구조화된 피드백엔 유용하지만 심층 탐색 인터뷰를 대신하긴 이르다고 결론 내렸다.",
+    "bodyHtml": "<p>NN/g의 Maria Rosala는 「AI-Moderated Interviews: If, When, and How to Use Them」에서 사람 대신 합성 음성의 AI가 인터뷰를 진행하는 도구 Marvin과 UserFlix를 8개국 참가자 10명과 직접 시험한 결과를 정리했다. 참가자는 원하는 시간에 혼자 접속해 인터뷰를 마칠 수 있고, 연구자는 인터뷰 가이드와 질문별 추가 질문(프로빙) 수준만 정해 두면 된다. 결론은 분명하다 — 이미 무엇을 물을지 아는 구조화된 인터뷰에는 쓸 만하지만, 반구조화된 심층 탐색 인터뷰를 대신하기에는 아직 이르다.</p><blockquote>\"They follow the script, not the insight.\"<cite>Nielsen Norman Group</cite></blockquote><h3>왜 중요한가</h3><p>참가자들은 AI가 자신의 말을 간결하게 요약해 줄 때 '이해받았다'고 느꼈지만, AI는 요약 후 확인할 틈을 주지 않고 바로 다음 질문으로 넘어갔고 표정·끄덕임 같은 비언어 신호가 없어 대화가 어색했다고 답했다. 같은 스크립트인데도 인터뷰 길이가 13분에서 56분까지 들쭉날쭉했는데, 두 도구 모두 목표 시간을 정할 수 없어 '분위기를 읽고' 질문 수를 조절하지 못했기 때문이다. 즉 AI 인터뷰어의 약점은 말솜씨가 아니라 예상 밖의 단서를 붙잡고 질문을 재구성하는 판단력에 있다.</p><h3>실무 적용</h3><p>글은 AI 인터뷰가 맞는 경우로 출시 후·베타 단계의 제품 피드백, 전담 리서처가 없는 팀의 첫걸음, 통역 없이 진행하는 다국어 인터뷰, 참가자 선별(스크리닝)을 꼽는다. 반대로 전문 용어가 많은 도메인, 아직 문제를 모르는 초기 탐색, 참가자마다 다른 경로가 필요한 연구, 화면을 공유하며 행동을 관찰해야 하는 연구에는 쓰지 말라고 권한다. 웹 리뉴얼 프로젝트라면 설문 대신 짧은 AI 인터뷰로 출시 후 피드백을 넓게 모으고, 핵심 사용자 몇 명은 여전히 사람이 직접 깊게 인터뷰하는 이원 구조가 현실적이다.</p><h3>교차 참고</h3><ul><li><a href=\"https://www.nngroup.com/articles/interview-guide/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Writing an Effective Guide for a UX Interview</a> — AI 인터뷰어도 결국 가이드대로 움직이므로, 열린 질문과 후속 질문을 설계하는 인터뷰 가이드 작성법이 품질을 좌우한다.</li><li><a href=\"https://www.nngroup.com/articles/discovery-phase/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Discovery: Definition</a> — 문제 공간을 처음 탐색하는 디스커버리 단계의 정의 — AI 인터뷰어가 아직 맡기 어려운 영역이 바로 이 단계다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 AI 인터뷰어를 '리서처의 대체재'가 아니라 '설문의 업그레이드'로 본다. 체크박스 대신 사용자의 말과 사례를 저렴하게 대량으로 모을 수 있다는 점은 리서치 예산이 작은 중소 프로젝트에 큰 기회다. 다만 무엇을 물어야 할지 모르는 단계에서 AI에게 인터뷰를 맡기면 빠르게 엉뚱한 답만 쌓이므로, 탐색은 사람이 하고 확인은 AI가 하는 순서를 지키는 것이 좋다고 생각한다.</p>",
+    "source": "Nielsen Norman Group",
+    "sourceUrl": "https://www.nngroup.com/articles/ai-interviewers/",
+    "tags": ["User Interviews", "AI Research Tools", "UX Research"],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-08-harness-adapters-for-all",
+    "category": "ai",
+    "date": "2026-12-08",
+    "title": "하네스 어댑터, 이제 누구나 직접 학습한다",
+    "rawTitle": "Harness Adapters for All, Now!",
+    "summary": "Hugging Face가 오픈 모델을 특정 코딩 에이전트 도구에 맞추는 LoRA '하네스 어댑터' 학습 레시피와 실험 결과를 공개했다.",
+    "bodyHtml": "<p>Hugging Face 팀은 12월 7일 블로그 글 「Harness Adapters for All, Now!」에서 오픈 웨이트 모델이 Pi·Codex CLI·Hermes Agent 같은 에이전트 하네스(도구 실행 환경)를 더 잘 쓰도록 돕는 '하네스 어댑터'의 학습 경험과 레시피를 공개했다. 어댑터는 기본 가중치는 그대로 두고 작은 LoRA 가중치만 학습하는 방식으로, Inkling 2 Mini용으로 6종을 만들었다. Hub에는 이미 harness-adapter 태그로 약 200개의 학습 실행 결과가 올라와 있다.</p><blockquote>\"Harness adapters are small sets of weights that you add to a language model to help it use a particular harness.\"<cite>Hugging Face</cite></blockquote><h3>왜 중요한가</h3><p>같은 모델도 하네스마다 프롬프트·도구·작업 방식이 달라 성능이 갈리는데, 어댑터는 이 '도구 적응' 문제를 작은 가중치로 해결한다. 팀 자체 평가에서 Pi 어댑터는 Terminal-Bench 2.1의 89개 과제 중 70.8%를 세 번 안에 풀어 기본 모델(56.2%)을 앞섰고, 시간 제한을 4시간으로 늘려 정답률이 비슷해진 경우에도 출력 토큰은 38%, 도구 호출은 22% 적게 썼다. Hermes Agent 어댑터도 SWE-bench Pro 어려운 과제 50개 중 42개를 풀어 기본 모델(36개)보다 많았다 — 다만 모두 작성 주체인 Hugging Face 팀의 실험 결과다.</p><h3>실무 적용</h3><p>학습은 하네스가 샌드박스에서 과제를 수행하면 검증기가 테스트로 채점하고, TRL의 비동기 GRPO가 도구 호출이 적은 성공 시도에 더 높은 보상을 주는 구조다. 글이 강조하는 핵심은 과제 선택으로, 항상 성공하거나 항상 실패하는 과제는 학습 신호가 없으므로 성공과 실패가 섞이는 난이도를 골라야 한다고 설명한다(약 5천 개 과제를 담은 UltraTerminal을 구축). 사내 코딩 에이전트를 오픈 모델로 운영하는 팀이라면, 자주 쓰는 하네스와 자체 저장소 과제로 어댑터를 만들어 비용과 응답 속도를 함께 줄이는 시나리오를 검토해 볼 만하다.</p><h3>교차 참고</h3><ul><li><a href=\"https://huggingface.co/blog/harness-adapters-at-scale\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</a> — 하네스 어댑터 개념을 처음 소개하며 모델을 하네스에 맞춰 성능과 비용을 함께 개선하는 접근을 제시한 11월 글.</li><li><a href=\"https://huggingface.co/blog/inkling2mini\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Hugging Face: Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup</a> — 이번 어댑터 실험의 기반 모델인 Inkling 2 Mini를 로컬 실행용 고성능 모델로 소개한 출시 글.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 이 흐름을 '더 큰 모델'보다 '우리 도구에 맞춘 모델'이 실무 생산성을 좌우하는 단계로 읽는다. 같은 정답률이라도 토큰과 도구 호출이 줄면 비용과 대기 시간이 바로 줄어든다. 특히 학습 레시피와 과제 데이터까지 열려 있어, 폐쇄형 API에 의존하지 않고 팀의 작업 방식에 맞춘 에이전트를 실험할 수 있는 문턱이 한층 낮아졌다고 본다.</p>",
+    "source": "Hugging Face",
+    "sourceUrl": "https://huggingface.co/blog/harness-adapters-for-all",
+    "tags": ["AI Agents", "LoRA", "Reinforcement Learning"],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-07-heuristic-evaluation-how-to",
     "category": "design",
     "date": "2026-12-07",
