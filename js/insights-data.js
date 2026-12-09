@@ -4,6 +4,40 @@
  */
 window.INSIGHTS = [
   {
+    "id": "2026-12-09-ai-ready-design-system-docs",
+    "category": "design",
+    "date": "2026-12-09",
+    "title": "AI 에이전트가 읽는 디자인 시스템 문서 쓰는 법",
+    "rawTitle": "How To Make Your Design System Documentation AI-Ready",
+    "summary": "약 1,000번의 에이전트 테스트 결과, 디자인 시스템 문서가 AI에게 실패하는 이유는 MCP 같은 배관보다 '글쓰기'에 있었다.",
+    "bodyHtml": "<p>Smashing Magazine에 실린 zeroheight의 Luke Murphy 글 「How To Make Your Design System Documentation AI-Ready」는 AI 에이전트가 디자인 시스템 문서를 실제로 어떻게 읽고 어디서 막히는지를 다룬다. 필자는 에이전트에게 컴포넌트 선택, props·기본값 나열, 토큰 찾기, 키보드 동작 설명 등 8가지 과제를 주는 무료 도구 DS ARC로 수백 개 디자인 시스템을 약 1,000회 테스트했다. 결론은 MCP 서버나 llms.txt 같은 '배관'보다, 이미 답을 아는 사람을 전제로 쓴 문장이 에이전트를 가장 많이 넘어뜨린다는 것이다. (zeroheight가 후원한 글이며, 필자도 zeroheight 소속이다.)</p><blockquote>\"The docs had been written for a reader who already knew most of the answers.\"<cite>Smashing Magazine</cite></blockquote><h3>왜 중요한가</h3><p>글이 인용한 zeroheight 조사에서 실무자 123명 중 82%가 팀에서 AI를 쓰고, 59%는 디자인 시스템 밖에서 UI가 만들어진다고 답했으며, MCP 서버를 운영하는 팀은 48%지만 문서가 'AI 준비가 잘 됐다'고 본 곳은 17%뿐이었다. 실패 유형은 문서에 답이 없는 공백, 실행할 때마다 답이 달라지는 모호성, 근거 페이지 없이 답하는 환각 위험으로 나뉘었고, 가장 큰 공백은 props였다(파일럿 4개 시스템 중 3개가 props 질문에 답하지 못함). 같은 질문을 반복했을 때 답변이 겹치는 단어 비율이 28~61%에 그쳤다는 점은, 사람에겐 충분한 문장이 에이전트에겐 해석의 여지로 작동한다는 뜻이다.</p><h3>실무 적용</h3><p>필자의 처방은 네 가지다 — props·타입·기본값·토큰 값을 코드에서 생성해 텍스트로 페이지에 올리고, 규칙마다 must·must-not·should·should-not 강도를 밝히고, '고스트+위험' 버튼처럼 허용되지 않는 조합을 적고, '키보드 접근 가능' 대신 Enter·Space·Escape 등 키를 하나씩 명시하는 것이다. 구조 점수가 44%인 시스템도 답이 글로 적혀 있으면 8개 과제를 모두 통과했으니, 한 분기가 주어진다면 스키마 재설계보다 빈칸 채우기가 먼저라는 조언이다. 당장 해볼 수 있는 점검으로는 자바스크립트를 끄고 컴포넌트 페이지를 열어 보기, 문서에서 'avoid'·'가능하면' 같은 표현을 찾아 강도를 정하기, 같은 질문을 에이전트에 다섯 번 던져 답이 같은지 보기가 제시된다.</p><h3>교차 참고</h3><ul><li><a href=\"https://www.nngroup.com/articles/design-systems-101/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Design Systems 101</a> — 디자인 시스템의 구성 요소(스타일 가이드·컴포넌트 라이브러리·패턴 라이브러리)와 도입 효과를 정리한 기본 가이드.</li><li><a href=\"https://www.nngroup.com/articles/design-system-enforcer/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Nielsen Norman Group: Your Design System Needs an Enforcer</a> — 문서화된 규칙도 지키게 만드는 역할이 없으면 무너진다는 관점 — must/must-not을 명시하라는 이번 글과 맞닿는다.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 이 글을 'AI 시대의 디자인 시스템 문서는 사람용 설명서이자 에이전트용 명세서'라는 신호로 읽는다. 바이브 코딩으로 만든 화면이 실제 제품에 섞이는 지금, 규칙의 강도와 금지 조합을 문장으로 박아 두는 일은 에이전트뿐 아니라 새로 합류한 디자이너·개발자에게도 그대로 도움이 된다. 다만 후원사 도구의 측정치인 만큼, 수치보다는 '답을 글로 적어 두라'는 원칙을 자체 문서 점검에 적용하는 편이 실용적이라고 본다.</p>",
+    "source": "Smashing Magazine",
+    "sourceUrl": "https://www.smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
+    "tags": [
+      "Design Systems",
+      "Documentation",
+      "AI Agents"
+    ],
+    "thumb": ""
+  },
+  {
+    "id": "2026-12-09-nano-banana-3",
+    "category": "ai",
+    "date": "2026-12-09",
+    "title": "구글 나노 바나나 3, 이미지 생성을 편집 작업으로",
+    "rawTitle": "Nano Banana 3 brings precise creative control to your images",
+    "summary": "구글이 객체 분리·레이어 분할·투명 배경·SVG 출력을 지원하는 이미지 모델 나노 바나나 3를 공개하고 Adobe·Figma 등에 동시 배포했다.",
+    "bodyHtml": "<p>구글은 12월 8일 공식 블로그에서 새 이미지 모델 나노 바나나 3(Nano Banana 3)를 발표했다. 탭·낙서·프롬프트로 이미지 속 객체의 픽셀 경계를 잡아 그 부분만 수정하고, 평면 이미지를 배경·객체·텍스트 레이어로 나누며 가려졌던 부분까지 채워 넣는 것이 핵심이다. 헥스 코드 재색상, 폰트 이름으로 글자 스타일 바꾸기, 투명 배경 생성, API와 Google Flow에서의 SVG 출력(편집 가능한 텍스트·장면 인식 효과)도 함께 지원한다.</p><blockquote>\"Nano Banana 3 turns image generation into a true editing workflow.\"<cite>Google</cite></blockquote><h3>왜 중요한가</h3><p>지금까지 생성형 이미지의 가장 큰 약점은 마음에 안 드는 한 부분을 고치려면 전체를 다시 뽑아야 한다는 점이었다. 나노 바나나 3는 여러 차례 수정해도 구도와 캐릭터·제품의 일관성을 유지하고, 다수의 참조 이미지로 스타일을 고정해 '디자인 시스템처럼' 일관된 이미지 세트를 만들도록 설계됐다. 출력은 네이티브 1K·2K에 4K·8K 업스케일 옵션이 있으며, 생성·편집된 모든 이미지에 SynthID 워터마크와 C2PA 콘텐츠 자격증명이 붙는다.</p><h3>실무 적용</h3><p>모델은 Gemini 앱·Google 검색·Gemini Notebook에 전 세계 동시 배포되고, 디자이너용으로는 Google Flow와 Adobe·Comfy·Figma Weave, 개발자용으로는 Gemini API 유료 티어·AI Studio·Antigravity, 기업용으로는 Workspace(Docs·Slides·Drive)와 Google Ads에 들어간다. 웹 제작 실무에서는 포스터 헤드라인 교체, 다국어 배너의 이미지 내 텍스트 번역, 로고·아이콘의 투명 배경 추출처럼 그동안 포토샵 수작업이 필요했던 단계를 프롬프트 몇 줄로 줄일 수 있다. 다만 SVG·레이어 기능은 제품별로 지원 범위가 다르다고 명시돼 있으니, 도입 전에 쓰려는 채널에서 실제 지원 여부를 확인해야 한다.</p><h3>교차 참고</h3><ul><li><a href=\"https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google: Bringing Nano Banana 3 to Google Flow</a> — Google Flow에 나노 바나나 3와 새 이미지 편집기, 전용 편집 도구(Flow Tools)를 함께 도입한다는 같은 날 발표.</li><li><a href=\"https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Google: Introducing Nano Banana 3 and a fresh new image experience in Gemini</a> — Gemini 앱에 스타일 팩과 정밀 편집 컨트롤을 더한 새 이미지 경험을 소개한 글.</li></ul><h3>Wemeet의 관점</h3><p>Wemeet은 이번 발표의 의미를 화질보다 '레이어'와 '일관성'에서 찾는다. 생성 이미지가 레이어·SVG로 나오고 브랜드 스타일을 유지한다면, AI 이미지는 시안용 장난감이 아니라 실제 운영 에셋 파이프라인의 한 단계가 된다. 동시에 워터마크·자격증명이 기본 탑재된 만큼, 클라이언트 작업에서는 AI 편집 사실을 투명하게 고지하는 가이드라인도 함께 갖춰야 한다고 본다.</p>",
+    "source": "Google",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "tags": [
+      "Image Generation",
+      "Gemini",
+      "Creative Tools"
+    ],
+    "thumb": ""
+  },
+  {
     "id": "2026-12-08-ai-moderated-interviews",
     "category": "design",
     "date": "2026-12-08",
